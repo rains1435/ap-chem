@@ -2,532 +2,966 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AP Chemistry Study Guide – Units 1–9</title>
 <style>
+  :root {
+    --navy: #1a3c6e;
+    --navy-light: #2a5298;
+    --red: #c0392b;
+    --red-light: #e74c3c;
+    --gold: #f39c12;
+    --green: #27ae60;
+    --teal: #16a085;
+    --purple: #8e44ad;
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --muted: #5a6a7a;
+    --border: #dde4f0;
+  }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; color: #1a1a1a; background: #f9f9f9; padding: 30px 20px; }
-  .page { max-width: 900px; margin: 0 auto; background: white; padding: 50px 60px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
 
-  /* Cover */
-  .cover { text-align: center; padding: 40px 0 50px; border-bottom: 3px solid #1a3c6e; margin-bottom: 50px; }
-  .cover h1 { font-size: 32px; color: #1a3c6e; font-weight: 900; letter-spacing: 1px; }
-  .cover h2 { font-size: 18px; color: #c0392b; font-weight: 600; margin-top: 8px; }
-  .cover p  { font-size: 13px; color: #555; margin-top: 14px; line-height: 1.7; }
-  .cover .tag { display: inline-block; background: #1a3c6e; color: white; font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 20px; margin-top: 18px; letter-spacing: 1px; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+  }
 
-  /* Unit block */
-  .unit { margin-bottom: 48px; page-break-inside: avoid; }
-  .unit-header { background: #1a3c6e; color: white; padding: 12px 20px; border-radius: 8px 8px 0 0; display: flex; align-items: center; gap: 14px; }
-  .unit-number { background: #c0392b; color: white; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 12px; letter-spacing: 1px; white-space: nowrap; }
-  .unit-title { font-size: 17px; font-weight: 700; letter-spacing: 0.3px; }
-  .unit-body { border: 2px solid #1a3c6e; border-top: none; border-radius: 0 0 8px 8px; padding: 22px 24px; }
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0f2444 0%, #1a3c6e 50%, #2a5298 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 20px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 250px; height: 250px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 5px 18px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .hero h1 { font-size: 42px; font-weight: 900; letter-spacing: 1px; margin-bottom: 10px; }
+  .hero h2 { font-size: 18px; font-weight: 400; opacity: 0.85; margin-bottom: 20px; }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-size: 28px; font-weight: 800; color: #ffd700; }
+  .hero-stat .lbl { font-size: 11px; opacity: 0.7; letter-spacing: 1px; text-transform: uppercase; }
 
-  /* Sections inside a unit */
-  .section { margin-bottom: 18px; }
-  .section h3 { font-size: 13px; font-weight: 800; color: #1a3c6e; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid #dde4f0; }
+  /* ── STICKY NAV ── */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: #0f2444;
+    border-bottom: 3px solid var(--red);
+    padding: 0 16px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .sticky-nav::-webkit-scrollbar { height: 3px; }
+  .sticky-nav::-webkit-scrollbar-thumb { background: var(--red); }
+  .nav-inner {
+    display: inline-flex;
+    gap: 2px;
+    min-width: 100%;
+    justify-content: center;
+  }
+  .nav-btn {
+    display: inline-block;
+    color: rgba(255,255,255,0.7);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 14px 14px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    transition: all 0.2s;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    color: #ffd700;
+    border-bottom-color: #ffd700;
+  }
 
-  /* Key concepts */
-  .concepts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .concept { background: #eef2fa; border-left: 4px solid #1a3c6e; padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: 13px; }
-  .concept strong { color: #1a3c6e; display: block; font-size: 13px; margin-bottom: 2px; }
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px 80px; }
 
-  /* Formula boxes */
-  .formulas { display: flex; flex-wrap: wrap; gap: 10px; }
-  .formula { background: #fff7e6; border: 1.5px solid #e67e22; border-radius: 6px; padding: 8px 14px; font-size: 13px; font-family: 'Courier New', monospace; color: #7a3e00; }
+  /* ── UNIT CARD ── */
+  .unit {
+    background: var(--card);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid var(--border);
+    scroll-margin-top: 56px;
+  }
+  .unit-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .unit-num {
+    background: var(--red);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+  }
+  .unit-title { color: white; font-size: 19px; font-weight: 700; }
+  .unit-subtitle { color: rgba(255,255,255,0.65); font-size: 13px; margin-top: 2px; }
 
-  /* Tips */
-  .tips { list-style: none; }
-  .tips li { padding: 6px 0 6px 22px; font-size: 13px; line-height: 1.6; position: relative; color: #333; }
-  .tips li::before { content: "✓"; position: absolute; left: 0; color: #27ae60; font-weight: 700; }
+  .unit-body { padding: 28px; }
 
-  /* Memory tricks */
-  .trick { background: #fdf0f5; border-left: 4px solid #c0392b; padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 13px; font-style: italic; color: #6b1a2e; margin-top: 6px; }
-  .trick strong { font-style: normal; display: block; margin-bottom: 3px; color: #c0392b; }
+  /* ── GRID SECTIONS ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 24px; }
 
-  /* Watch out box */
-  .watchout { background: #fff3cd; border: 1.5px solid #ffc107; border-radius: 6px; padding: 10px 14px; font-size: 12.5px; color: #856404; margin-top: 10px; }
-  .watchout::before { content: "⚠️  WATCH OUT: "; font-weight: 800; }
+  @media (max-width: 700px) {
+    .two-col, .three-col { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 28px; }
+    .nav-inner { justify-content: flex-start; }
+  }
 
-  /* Table of Contents */
-  .toc { margin-bottom: 48px; }
-  .toc h2 { font-size: 18px; color: #1a3c6e; font-weight: 800; border-bottom: 2px solid #1a3c6e; padding-bottom: 8px; margin-bottom: 14px; }
-  .toc-item { display: flex; justify-content: space-between; padding: 5px 0; font-size: 13px; border-bottom: 1px dotted #ccc; }
-  .toc-item span:first-child { color: #1a3c6e; font-weight: 600; }
-  .toc-item span:last-child { color: #888; font-size: 12px; }
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1.5px;
+    background: var(--border);
+  }
 
-  /* Footer */
-  .footer { text-align: center; margin-top: 50px; padding-top: 20px; border-top: 2px solid #1a3c6e; font-size: 12px; color: #888; }
-  .footer strong { color: #1a3c6e; }
+  /* ── CONCEPT CARDS ── */
+  .concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+  .concept-card {
+    background: #f4f7fd;
+    border-left: 4px solid var(--navy);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 14px;
+  }
+  .concept-card .c-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .concept-card .c-body { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
 
-  @media print {
-    .unit { page-break-inside: avoid; }
-    body { background: white; padding: 0; }
-    .page { box-shadow: none; padding: 20px; }
+  /* ── FORMULA PILLS ── */
+  .formula-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+  .formula {
+    background: #fff8ec;
+    border: 1.5px solid #f39c12;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: #7a4400;
+    font-weight: 600;
+  }
+
+  /* ── TIPS LIST ── */
+  .tips { list-style: none; margin-bottom: 24px; }
+  .tips li {
+    padding: 7px 0 7px 26px;
+    font-size: 13px;
+    line-height: 1.6;
+    position: relative;
+    border-bottom: 1px dashed var(--border);
+    color: #2d3a4a;
+  }
+  .tips li:last-child { border-bottom: none; }
+  .tips li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  /* ── MEMORY TRICK ── */
+  .trick {
+    background: #fdf0f5;
+    border-left: 4px solid var(--red);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+  }
+  .trick-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .trick p { font-size: 13px; color: #5a1030; font-style: italic; line-height: 1.6; }
+
+  /* ── WATCH OUT ── */
+  .watchout {
+    background: #fffbeb;
+    border: 1.5px solid #f39c12;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 12.5px;
+    color: #7a4400;
+    margin-bottom: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .watchout .wi { font-size: 16px; flex-shrink: 0; }
+  .watchout .wt strong { display: block; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; color: #b84f00; }
+
+  /* ── DID YOU KNOW ── */
+  .didyouknow {
+    background: #eef7f2;
+    border-left: 4px solid var(--teal);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    font-size: 12.5px;
+    color: #0d4a3a;
+    margin-bottom: 14px;
+  }
+  .didyouknow strong { display: block; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; color: var(--teal); }
+
+  /* ── COMPARISON TABLE ── */
+  .cmp-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 13px; }
+  .cmp-table th { background: var(--navy); color: white; padding: 10px 14px; text-align: left; font-size: 12px; letter-spacing: 0.5px; }
+  .cmp-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .cmp-table tr:nth-child(even) td { background: #f7f9fc; }
+  .cmp-table tr:hover td { background: #eef2fa; }
+
+  /* ── QUICK QUIZ ── */
+  .quiz-section { background: #f0f4f8; border-radius: 12px; padding: 20px; margin-top: 24px; }
+  .quiz-section .qs-label { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: var(--purple); text-transform: uppercase; margin-bottom: 14px; }
+  .quiz-q { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 10px; cursor: pointer; padding: 10px 14px; background: white; border-radius: 8px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; user-select: none; }
+  .quiz-q .arrow { font-size: 16px; transition: transform 0.3s; color: var(--navy); }
+  .quiz-q.open .arrow { transform: rotate(90deg); }
+  .quiz-a { display: none; font-size: 13px; color: #27ae60; background: #eafaf1; border-radius: 0 0 8px 8px; padding: 10px 14px; margin-top: -6px; border: 1px solid #a9dfbf; border-top: none; line-height: 1.6; }
+  .quiz-a.show { display: block; }
+
+  /* ── DIVIDER ── */
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.8);
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 13px;
+    line-height: 2;
+  }
+  .footer strong { color: #ffd700; }
+  .footer .big { font-size: 22px; font-weight: 800; color: white; margin-bottom: 10px; }
+
+  /* ── BACK TO TOP ── */
+  .back-top {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 46px; height: 46px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    z-index: 1000;
+  }
+  .back-top:hover { background: var(--red); }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--gold);
+    z-index: 1001;
+    transition: width 0.1s;
+    width: 0%;
   }
 </style>
 </head>
 <body>
-<div class="page">
 
-<!-- COVER -->
-<div class="cover">
-  <h1>AP CHEMISTRY</h1>
-  <h2>Complete Study Guide · Units 1 – 9</h2>
-  <p>Prepared for AP Chemistry Students<br>
-  Broken down simply · Key formulas · Memory tricks · Exam tips</p>
-  <div class="tag">EXAM READY</div>
+<div class="progress-bar" id="progress"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">AP Exam Review</div>
+  <h1>AP Chemistry</h1>
+  <h2>Complete Study Guide &mdash; Units 1 through 9</h2>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">9</div><div class="lbl">Units</div></div>
+    <div class="hero-stat"><div class="num">54+</div><div class="lbl">Key Concepts</div></div>
+    <div class="hero-stat"><div class="num">40+</div><div class="lbl">Formulas</div></div>
+    <div class="hero-stat"><div class="num">36</div><div class="lbl">Exam Tips</div></div>
+  </div>
 </div>
 
-<!-- TABLE OF CONTENTS -->
-<div class="toc">
-  <h2>Table of Contents</h2>
-  <div class="toc-item"><span>Unit 1 — Atomic Structure & Properties</span><span>Atoms, electrons, orbitals</span></div>
-  <div class="toc-item"><span>Unit 2 — Molecular & Ionic Compound Structure</span><span>Bonding, Lewis structures</span></div>
-  <div class="toc-item"><span>Unit 3 — Intermolecular Forces & Properties</span><span>IMFs, phases of matter</span></div>
-  <div class="toc-item"><span>Unit 4 — Chemical Reactions</span><span>Reaction types, net ionic</span></div>
-  <div class="toc-item"><span>Unit 5 — Kinetics</span><span>Reaction rates, rate laws</span></div>
-  <div class="toc-item"><span>Unit 6 — Thermodynamics</span><span>Energy, enthalpy, entropy</span></div>
-  <div class="toc-item"><span>Unit 7 — Equilibrium</span><span>Keq, Le Chatelier's principle</span></div>
-  <div class="toc-item"><span>Unit 8 — Acids & Bases</span><span>pH, Ka/Kb, buffers</span></div>
-  <div class="toc-item"><span>Unit 9 — Electrochemistry</span><span>Redox, galvanic cells, electrolysis</span></div>
-</div>
+<!-- STICKY NAV -->
+<nav class="sticky-nav" id="navbar">
+  <div class="nav-inner">
+    <a class="nav-btn" href="#unit1">Unit 1: Atomic Structure</a>
+    <a class="nav-btn" href="#unit2">Unit 2: Bonding</a>
+    <a class="nav-btn" href="#unit3">Unit 3: IMFs</a>
+    <a class="nav-btn" href="#unit4">Unit 4: Reactions</a>
+    <a class="nav-btn" href="#unit5">Unit 5: Kinetics</a>
+    <a class="nav-btn" href="#unit6">Unit 6: Thermodynamics</a>
+    <a class="nav-btn" href="#unit7">Unit 7: Equilibrium</a>
+    <a class="nav-btn" href="#unit8">Unit 8: Acids &amp; Bases</a>
+    <a class="nav-btn" href="#unit9">Unit 9: Electrochemistry</a>
+  </div>
+</nav>
 
-<!-- ===================== UNIT 1 ===================== -->
-<div class="unit">
+<div class="container">
+
+<!-- ═══════════════════ UNIT 1 ═══════════════════ -->
+<div class="unit" id="unit1">
   <div class="unit-header">
-    <span class="unit-number">UNIT 1</span>
-    <span class="unit-title">Atomic Structure &amp; Properties</span>
+    <span class="unit-num">UNIT 1</span>
+    <div>
+      <div class="unit-title">Atomic Structure &amp; Properties</div>
+      <div class="unit-subtitle">Electrons, orbitals, periodic trends, and spectroscopy</div>
+    </div>
   </div>
   <div class="unit-body">
 
-    <div class="section">
-      <h3>🔑 Key Concepts</h3>
-      <div class="concepts">
-        <div class="concept"><strong>Atomic Number (Z)</strong>Number of protons = identity of the element</div>
-        <div class="concept"><strong>Mass Number (A)</strong>Protons + Neutrons; isotopes differ in neutrons</div>
-        <div class="concept"><strong>Electron Configuration</strong>Filling order: 1s 2s 2p 3s 3p 4s 3d 4p…</div>
-        <div class="concept"><strong>Photoelectron Spectroscopy</strong>Peaks show how many electrons at each energy level</div>
-        <div class="concept"><strong>Periodic Trends</strong>Atomic radius ↓ across period, ↑ down group; IE opposite</div>
-        <div class="concept"><strong>Effective Nuclear Charge (Zeff)</strong>Nuclear pull felt by outer electrons; increases across a period</div>
-      </div>
+    <div class="section-label">Key Concepts</div>
+    <div class="concept-grid">
+      <div class="concept-card"><div class="c-title">Atomic Number (Z)</div><div class="c-body">Number of protons — defines which element it is. Neutral atoms: protons = electrons.</div></div>
+      <div class="concept-card"><div class="c-title">Mass Number (A)</div><div class="c-body">Protons + Neutrons. Isotopes have same Z but different A (different neutron count).</div></div>
+      <div class="concept-card"><div class="c-title">Electron Configuration</div><div class="c-body">Filling order: 1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p… Follow the aufbau diagonal chart.</div></div>
+      <div class="concept-card"><div class="c-title">Effective Nuclear Charge (Zeff)</div><div class="c-body">The net nuclear pull felt by valence electrons. Zeff = Z − shielding. Increases across a period.</div></div>
+      <div class="concept-card"><div class="c-title">Photoelectron Spectroscopy (PES)</div><div class="c-body">Peaks show electrons at each energy level. Peak height = number of electrons. Lower binding energy = farther from nucleus.</div></div>
+      <div class="concept-card"><div class="c-title">Periodic Trends</div><div class="c-body">Atomic radius ↓ across period, ↑ down group. Ionization energy (IE) and electronegativity: opposite of radius.</div></div>
     </div>
 
-    <div class="section">
-      <h3>📐 Must-Know Formulas</h3>
-      <div class="formulas">
-        <div class="formula">E = hν</div>
-        <div class="formula">c = λν</div>
-        <div class="formula">E = hc/λ</div>
-        <div class="formula">Avg Atomic Mass = Σ(abundance × mass)</div>
-      </div>
+    <div class="section-label">Must-Know Formulas</div>
+    <div class="formula-row">
+      <div class="formula">E = hν</div>
+      <div class="formula">c = λν</div>
+      <div class="formula">E = hc / λ</div>
+      <div class="formula">Avg Atomic Mass = Σ (abundance × isotope mass)</div>
+      <div class="formula">Zeff ≈ Z − core electrons</div>
     </div>
 
-    <div class="section">
-      <h3>💡 Exam Tips</h3>
-      <ul class="tips">
-        <li>Valence electrons = last digit of group number (for main group)</li>
-        <li>Transition metals lose 4s electrons FIRST (not 3d)</li>
-        <li>Noble gas shorthand saves time: [He] 2s²2p⁴ for oxygen</li>
-        <li>Larger Zeff → smaller radius, higher ionization energy</li>
-      </ul>
-    </div>
+    <div class="section-label">Periodic Trends at a Glance</div>
+    <table class="cmp-table">
+      <tr><th>Property</th><th>Across Period (L→R)</th><th>Down Group (↓)</th><th>Why?</th></tr>
+      <tr><td>Atomic Radius</td><td>Decreases</td><td>Increases</td><td>More protons pull electrons in; more shells add size</td></tr>
+      <tr><td>Ionization Energy</td><td>Increases</td><td>Decreases</td><td>Harder to remove e⁻ from smaller, higher-Zeff atom</td></tr>
+      <tr><td>Electronegativity</td><td>Increases</td><td>Decreases</td><td>Same as IE — F is most electronegative element</td></tr>
+      <tr><td>Electron Affinity</td><td>Generally increases</td><td>Generally decreases</td><td>Halogens gain e⁻ most readily</td></tr>
+    </table>
 
-    <div class="trick">
-      <strong>🧠 Memory Trick — Orbital filling order:</strong>
-      "Silly People Never Stop Drinking Coffee" → s, p, d (diagonals on the aufbau chart — draw arrows!)
+    <div class="section-label">Exam Tips</div>
+    <ul class="tips">
+      <li>Valence electrons = last digit of group number for main group elements (Groups 1–18)</li>
+      <li>Transition metals lose 4s electrons FIRST before 3d when forming cations</li>
+      <li>Noble gas shorthand saves time on the exam: write [Ne]3s²3p⁴ instead of full config for sulfur</li>
+      <li>Larger Zeff → smaller radius, higher IE, higher electronegativity</li>
+      <li>In PES, the leftmost peak (highest binding energy) represents core electrons closest to nucleus</li>
+      <li>Second ionization energy is always larger than first; huge jumps indicate you've broken into a new shell</li>
+    </ul>
+
+    <div class="trick"><div class="trick-label">🧠 Memory Trick</div><p><strong>Orbital filling (aufbau diagonal):</strong> Draw the diagonal arrows on your scratch paper at the start of the exam. 1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p. The diagonals go from upper right to lower left.</p></div>
+
+    <div class="watchout"><div class="wi">⚠️</div><div class="wt"><strong>Watch Out</strong>Chromium: [Ar]3d⁵4s¹ and Copper: [Ar]3d¹⁰4s¹ — these are exceptions because half-filled and fully-filled d subshells are extra stable. These ALWAYS appear on the exam. Memorize them!</div></div>
+
+    <div class="quiz-section">
+      <div class="qs-label">Quick Check — Click to reveal answers</div>
+      <div class="quiz-q" onclick="toggleQ(this)">What happens to atomic radius as you move left to right across Period 3? <span class="arrow">›</span></div>
+      <div class="quiz-a">Atomic radius decreases. As you move across a period, Z increases but electrons are added to the same shell — higher Zeff pulls electrons closer to the nucleus.</div>
+      <div class="quiz-q" onclick="toggleQ(this)">Write the electron configuration for Fe²⁺. <span class="arrow">›</span></div>
+      <div class="quiz-a">Fe is [Ar]3d⁶4s². Fe²⁺ loses the 4s electrons first → [Ar]3d⁶. Remember: 4s electrons are lost before 3d in transition metal cations.</div>
+      <div class="quiz-q" onclick="toggleQ(this)">Which element has the highest electronegativity and why? <span class="arrow">›</span></div>
+      <div class="quiz-a">Fluorine (F). It is the smallest atom in its group with the highest Zeff, making it the strongest electron attractor. Electronegativity increases toward the upper-right of the periodic table.</div>
     </div>
-    <div class="watchout">Exceptions: Cr is [Ar]3d⁵4s¹ and Cu is [Ar]3d¹⁰4s¹ — half-filled/fully-filled d = extra stability. These ALWAYS show up on the exam.</div>
   </div>
 </div>
 
-<!-- ===================== UNIT 2 ===================== -->
-<div class="unit">
+<!-- ═══════════════════ UNIT 2 ═══════════════════ -->
+<div class="unit" id="unit2">
   <div class="unit-header">
-    <span class="unit-number">UNIT 2</span>
-    <span class="unit-title">Molecular &amp; Ionic Compound Structure &amp; Properties</span>
+    <span class="unit-num">UNIT 2</span>
+    <div>
+      <div class="unit-title">Molecular &amp; Ionic Compound Structure</div>
+      <div class="unit-subtitle">Lewis structures, VSEPR, polarity, bonding types</div>
+    </div>
   </div>
   <div class="unit-body">
 
-    <div class="section">
-      <h3>🔑 Key Concepts</h3>
-      <div class="concepts">
-        <div class="concept"><strong>Ionic Bonding</strong>Metal + Nonmetal; electrons are transferred; forms lattice</div>
-        <div class="concept"><strong>Covalent Bonding</strong>Nonmetal + Nonmetal; electrons are shared</div>
-        <div class="concept"><strong>Lewis Structures</strong>Count valence e⁻, place bonds, fill octets, minimize formal charges</div>
-        <div class="concept"><strong>Formal Charge</strong>FC = (valence e⁻) – (lone pair e⁻) – ½(bonding e⁻)</div>
-        <div class="concept"><strong>VSEPR Theory</strong>Electron groups repel → geometry around central atom</div>
-        <div class="concept"><strong>Polarity</strong>Polar bonds + asymmetric shape = polar molecule (has dipole moment)</div>
-      </div>
+    <div class="section-label">Key Concepts</div>
+    <div class="concept-grid">
+      <div class="concept-card"><div class="c-title">Ionic Bonding</div><div class="c-body">Metal + Nonmetal. Electrons transferred. Forms a crystal lattice. High melting points.</div></div>
+      <div class="concept-card"><div class="c-title">Covalent Bonding</div><div class="c-body">Nonmetal + Nonmetal. Electrons shared. Can be polar or nonpolar depending on electronegativity difference.</div></div>
+      <div class="concept-card"><div class="c-title">Lewis Structures</div><div class="c-body">Count total valence e⁻, form bonds, fill octets on outer atoms first, then central atom. Minimize formal charges.</div></div>
+      <div class="concept-card"><div class="c-title">Formal Charge</div><div class="c-body">FC = (valence e⁻) − (lone pair e⁻) − ½(bonding e⁻). Best structure: all FC closest to zero.</div></div>
+      <div class="concept-card"><div class="c-title">VSEPR Theory</div><div class="c-body">Electron groups repel each other → determine molecular geometry. Count bonding pairs AND lone pairs.</div></div>
+      <div class="concept-card"><div class="c-title">Molecular Polarity</div><div class="c-body">Polar bonds + asymmetric shape = polar molecule. Symmetric molecules cancel dipoles even with polar bonds (e.g., CO₂, CCl₄).</div></div>
     </div>
 
-    <div class="section">
-      <h3>📐 Must-Know Shapes (VSEPR)</h3>
-      <div class="formulas">
-        <div class="formula">2 bonds → Linear (180°)</div>
-        <div class="formula">3 bonds → Trigonal Planar (120°)</div>
-        <div class="formula">4 bonds → Tetrahedral (109.5°)</div>
-        <div class="formula">3 bonds + 1 lone pair → Trigonal Pyramidal</div>
-        <div class="formula">2 bonds + 2 lone pairs → Bent (~104.5°)</div>
-      </div>
-    </div>
+    <div class="section-label">VSEPR Shapes Reference</div>
+    <table class="cmp-table">
+      <tr><th>Bonding Pairs</th><th>Lone Pairs</th><th>Shape</th><th>Bond Angle</th><th>Example</th></tr>
+      <tr><td>2</td><td>0</td><td>Linear</td><td>180°</td><td>CO₂, BeCl₂</td></tr>
+      <tr><td>3</td><td>0</td><td>Trigonal Planar</td><td>120°</td><td>BF₃, SO₃</td></tr>
+      <tr><td>4</td><td>0</td><td>Tetrahedral</td><td>109.5°</td><td>CH₄, CCl₄</td></tr>
+      <tr><td>3</td><td>1</td><td>Trigonal Pyramidal</td><td>~107°</td><td>NH₃</td></tr>
+      <tr><td>2</td><td>2</td><td>Bent</td><td>~104.5°</td><td>H₂O</td></tr>
+      <tr><td>5</td><td>0</td><td>Trigonal Bipyramidal</td><td>90°/120°</td><td>PCl₅</td></tr>
+      <tr><td>6</td><td>0</td><td>Octahedral</td><td>90°</td><td>SF₆</td></tr>
+      <tr><td>4</td><td>2</td><td>Square Planar</td><td>90°</td><td>XeF₄</td></tr>
+    </table>
 
-    <div class="section">
-      <h3>💡 Exam Tips</h3>
-      <ul class="tips">
-        <li>Lone pairs COMPRESS bond angles more than bonding pairs</li>
-        <li>Resonance structures: draw all, reality is an average (delocalized)</li>
-        <li>Expanded octets possible for period 3+ elements (P, S, Cl...)</li>
-        <li>CO₂ has polar bonds but is nonpolar (symmetric → dipoles cancel)</li>
-      </ul>
-    </div>
+    <div class="section-label">Exam Tips</div>
+    <ul class="tips">
+      <li>Lone pairs take up MORE space than bonding pairs — they compress bond angles</li>
+      <li>Resonance structures: the real molecule is an average (delocalized electrons), not alternating</li>
+      <li>Expanded octets only possible for period 3+ elements (P, S, Cl, Xe…)</li>
+      <li>CO₂ has polar bonds but is NONPOLAR overall — symmetric linear shape cancels dipoles</li>
+      <li>Bond order: single = 1, double = 2, triple = 3. Higher bond order → shorter, stronger bond</li>
+      <li>Metallic bonding: "sea of electrons" allows conductivity and malleability in metals</div></li>
+    </ul>
 
-    <div class="trick">
-      <strong>🧠 Memory Trick — Electronegativity trend:</strong>
-      F is most electronegative element. Increases toward F (upper right of periodic table). Think: F is the "greedy" atom.
+    <div class="trick"><div class="trick-label">🧠 Memory Trick</div><p><strong>Electronegativity:</strong> "F is the greediest atom" — it sits upper right on the periodic table, farthest from metals. Electronegativity increases up and to the right. Difference &gt;1.7 = ionic; 0.5–1.7 = polar covalent; &lt;0.5 = nonpolar covalent.</p></div>
+
+    <div class="watchout"><div class="wi">⚠️</div><div class="wt"><strong>Watch Out</strong>Formal charge closest to zero = best Lewis structure, BUT if two structures have equal formal charges, pick the one where negative FC is on the more electronegative atom.</div></div>
+
+    <div class="quiz-section">
+      <div class="qs-label">Quick Check — Click to reveal answers</div>
+      <div class="quiz-q" onclick="toggleQ(this)">What is the shape and bond angle of H₂O? <span class="arrow">›</span></div>
+      <div class="quiz-a">Bent, approximately 104.5°. Oxygen has 2 bonding pairs and 2 lone pairs. The two lone pairs compress the bond angle below the tetrahedral ideal of 109.5°.</div>
+      <div class="quiz-q" onclick="toggleQ(this)">Is CCl₄ polar or nonpolar? Explain. <span class="arrow">›</span></div>
+      <div class="quiz-a">Nonpolar. Each C-Cl bond is polar (Cl is more electronegative), but the tetrahedral geometry is perfectly symmetric — all four dipoles cancel each other out, resulting in no net dipole moment.</div>
     </div>
-    <div class="watchout">Formal charge closest to 0 = best Lewis structure. Never assume one Lewis structure is correct — check resonance first.</div>
   </div>
 </div>
 
-<!-- ===================== UNIT 3 ===================== -->
-<div class="unit">
+<!-- ═══════════════════ UNIT 3 ═══════════════════ -->
+<div class="unit" id="unit3">
   <div class="unit-header">
-    <span class="unit-number">UNIT 3</span>
-    <span class="unit-title">Intermolecular Forces &amp; Properties of Matter</span>
+    <span class="unit-num">UNIT 3</span>
+    <div>
+      <div class="unit-title">Intermolecular Forces &amp; Properties of Matter</div>
+      <div class="unit-subtitle">IMFs, states of matter, solubility, phase changes</div>
+    </div>
   </div>
   <div class="unit-body">
 
-    <div class="section">
-      <h3>🔑 Key Concepts</h3>
-      <div class="concepts">
-        <div class="concept"><strong>London Dispersion Forces</strong>All molecules; stronger with more electrons / larger surface area</div>
-        <div class="concept"><strong>Dipole-Dipole</strong>Polar molecules; stronger than LDFs for similar size</div>
-        <div class="concept"><strong>Hydrogen Bonding</strong>H bonded to N, O, or F; strongest IMF; causes high bp of water</div>
-        <div class="concept"><strong>Ion-Dipole</strong>Ions + polar molecules; dissolving ionic compounds in water</div>
-        <div class="concept"><strong>Vapor Pressure</strong>Stronger IMF → lower vapor pressure → higher boiling point</div>
-        <div class="concept"><strong>Surface Tension / Viscosity</strong>Stronger IMF → higher surface tension, higher viscosity</div>
-      </div>
+    <div class="section-label">IMF Strength Ranking (weakest → strongest)</div>
+    <table class="cmp-table">
+      <tr><th>IMF Type</th><th>Present In</th><th>Relative Strength</th><th>Key Feature</th></tr>
+      <tr><td>London Dispersion (LDF)</td><td>ALL molecules</td><td>Weakest (but increases with size)</td><td>Larger, heavier molecules = stronger LDFs</td></tr>
+      <tr><td>Dipole-Dipole</td><td>Polar molecules</td><td>Moderate</td><td>Requires permanent dipole moment</td></tr>
+      <tr><td>Hydrogen Bonding</td><td>Molecules with N-H, O-H, or F-H</td><td>Strongest IMF</td><td>H must be bonded directly to N, O, or F</td></tr>
+      <tr><td>Ion-Dipole</td><td>Ions + polar solvent</td><td>Strongest overall</td><td>Key to dissolving ionic compounds in water</td></tr>
+    </table>
+
+    <div class="section-label">Key Concepts</div>
+    <div class="concept-grid">
+      <div class="concept-card"><div class="c-title">Vapor Pressure</div><div class="c-body">Stronger IMF → lower vapor pressure → higher boiling point. Volatile liquids have weak IMFs.</div></div>
+      <div class="concept-card"><div class="c-title">Surface Tension</div><div class="c-body">Stronger IMF → higher surface tension. Water has very high surface tension due to hydrogen bonding.</div></div>
+      <div class="concept-card"><div class="c-title">Viscosity</div><div class="c-body">Stronger IMF → thicker liquid (more viscous). Honey is viscous; water is not.</div></div>
+      <div class="concept-card"><div class="c-title">Solubility ("Like Dissolves Like")</div><div class="c-body">Polar solvents dissolve polar/ionic solutes. Nonpolar solvents dissolve nonpolar solutes.</div></div>
     </div>
 
-    <div class="section">
-      <h3>💡 Exam Tips</h3>
-      <ul class="tips">
-        <li>IMF strength order: H-bond > Dipole-Dipole > LDF (in general)</li>
-        <li>LDF can be stronger than dipole-dipole if molecule is much larger (e.g., I₂ vs HCl)</li>
-        <li>Ice is less dense than water because H-bonds hold a more open lattice structure</li>
-        <li>"Like dissolves like" — polar solvents dissolve polar/ionic solutes</li>
-      </ul>
-    </div>
+    <div class="section-label">Exam Tips</div>
+    <ul class="tips">
+      <li>LDF can beat dipole-dipole if the molecule is MUCH larger (e.g., I₂ vs HCl — I₂ has higher boiling point)</li>
+      <li>Ice is LESS dense than liquid water — hydrogen bonds form an open hexagonal lattice structure</li>
+      <li>Water's anomalously high boiling point (100°C) is due to extensive hydrogen bonding</li>
+      <li>CH₄ is nonpolar — only LDF. Don't assume C-H bonds are polar enough for dipole-dipole</li>
+      <li>Chromatography separates based on differential IMFs between compounds and the stationary phase</li>
+      <li>Boiling point increases: LDF only &lt; dipole-dipole &lt; H-bonding (for similar molar masses)</li>
+    </ul>
 
-    <div class="trick">
-      <strong>🧠 Memory Trick — H-bonding:</strong>
-      "N, O, F are H-bond HOFs" — H bonded directly to a HOF atom = hydrogen bond. Water, ammonia, HF all qualify.
+    <div class="trick"><div class="trick-label">🧠 Memory Trick</div><p><strong>H-bonding eligibility:</strong> "HON HON HON" — Hydrogen bonding occurs when H is directly bonded to N, O, or F. If it's not one of those three atoms, there's no H-bond.</p></div>
+
+    <div class="watchout"><div class="wi">⚠️</div><div class="wt"><strong>Watch Out</strong>CH₄ (methane) has NO dipole-dipole forces — it is completely nonpolar (tetrahedral, symmetric). Many students incorrectly assume any molecule with hydrogen has hydrogen bonding. H must bond directly to N, O, or F!</div></div>
+
+    <div class="quiz-section">
+      <div class="qs-label">Quick Check — Click to reveal answers</div>
+      <div class="quiz-q" onclick="toggleQ(this)">Why does water have such a high boiling point compared to H₂S? <span class="arrow">›</span></div>
+      <div class="quiz-a">Water (H₂O) forms hydrogen bonds (O-H…O) because oxygen is bonded to hydrogen and is highly electronegative. H₂S has only dipole-dipole and LDF forces — no hydrogen bonding — so it boils at a much lower temperature despite being heavier.</div>
+      <div class="quiz-q" onclick="toggleQ(this)">Rank these by boiling point: CH₄, NH₃, Ne <span class="arrow">›</span></div>
+      <div class="quiz-a">Ne &lt; CH₄ &lt; NH₃. Ne has only weak LDFs (monoatomic). CH₄ is slightly larger with slightly stronger LDFs. NH₃ has hydrogen bonding (N-H bonds), giving it the highest boiling point despite being relatively small.</div>
     </div>
-    <div class="watchout">CH₄ (methane) has NO dipole-dipole — it's completely nonpolar. Only LDF. Many students assume all H-containing molecules H-bond. Only N-H, O-H, F-H do!</div>
   </div>
 </div>
 
-<!-- ===================== UNIT 4 ===================== -->
-<div class="unit">
+<!-- ═══════════════════ UNIT 4 ═══════════════════ -->
+<div class="unit" id="unit4">
   <div class="unit-header">
-    <span class="unit-number">UNIT 4</span>
-    <span class="unit-title">Chemical Reactions</span>
+    <span class="unit-num">UNIT 4</span>
+    <div>
+      <div class="unit-title">Chemical Reactions</div>
+      <div class="unit-subtitle">Reaction types, stoichiometry, net ionic equations, titrations</div>
+    </div>
   </div>
   <div class="unit-body">
 
-    <div class="section">
-      <h3>🔑 Key Concepts</h3>
-      <div class="concepts">
-        <div class="concept"><strong>Synthesis</strong>A + B → AB (elements combine)</div>
-        <div class="concept"><strong>Decomposition</strong>AB → A + B (compound breaks apart)</div>
-        <div class="concept"><strong>Single Replacement</strong>A + BC → AC + B (more reactive element displaces)</div>
-        <div class="concept"><strong>Double Replacement</strong>AB + CD → AD + CB (ion switching)</div>
-        <div class="concept"><strong>Combustion</strong>Fuel + O₂ → CO₂ + H₂O (complete combustion)</div>
-        <div class="concept"><strong>Net Ionic Equations</strong>Remove spectator ions; show only species that change</div>
-      </div>
+    <div class="section-label">Reaction Types</div>
+    <table class="cmp-table">
+      <tr><th>Type</th><th>Pattern</th><th>Example</th></tr>
+      <tr><td>Synthesis</td><td>A + B → AB</td><td>2H₂ + O₂ → 2H₂O</td></tr>
+      <tr><td>Decomposition</td><td>AB → A + B</td><td>2H₂O₂ → 2H₂O + O₂</td></tr>
+      <tr><td>Single Replacement</td><td>A + BC → AC + B</td><td>Zn + 2HCl → ZnCl₂ + H₂</td></tr>
+      <tr><td>Double Replacement</td><td>AB + CD → AD + CB</td><td>NaCl + AgNO₃ → AgCl↓ + NaNO₃</td></tr>
+      <tr><td>Combustion (complete)</td><td>Fuel + O₂ → CO₂ + H₂O</td><td>CH₄ + 2O₂ → CO₂ + 2H₂O</td></tr>
+      <tr><td>Acid-Base Neutralization</td><td>Acid + Base → Salt + H₂O</td><td>HCl + NaOH → NaCl + H₂O</td></tr>
+    </table>
+
+    <div class="section-label">Must-Know Formulas</div>
+    <div class="formula-row">
+      <div class="formula">moles = mass ÷ molar mass</div>
+      <div class="formula">moles = Molarity × Volume (L)</div>
+      <div class="formula">PV = nRT</div>
+      <div class="formula">% yield = (actual ÷ theoretical) × 100</div>
+      <div class="formula">M₁V₁ = M₂V₂ (dilution)</div>
     </div>
 
-    <div class="section">
-      <h3>📐 Stoichiometry Roadmap</h3>
-      <div class="formulas">
-        <div class="formula">Moles = mass ÷ molar mass</div>
-        <div class="formula">Moles = Molarity × Volume (L)</div>
-        <div class="formula">Moles of gas = PV/RT</div>
-        <div class="formula">% yield = (actual/theoretical) × 100</div>
-      </div>
+    <div class="section-label">Key Solubility Rules (Memorize!)</div>
+    <div class="concept-grid">
+      <div class="concept-card"><div class="c-title">Always Soluble</div><div class="c-body">All NO₃⁻ (nitrate), all Na⁺, K⁺, Li⁺, NH₄⁺ salts. All Cl⁻, Br⁻, I⁻ (except Ag⁺, Pb²⁺, Hg₂²⁺).</div></div>
+      <div class="concept-card"><div class="c-title">Usually Insoluble</div><div class="c-body">Most CO₃²⁻, PO₄³⁻, OH⁻, S²⁻ salts (except Group 1 and NH₄⁺). AgCl, BaSO₄ are classic insoluble examples.</div></div>
     </div>
 
-    <div class="section">
-      <h3>💡 Exam Tips</h3>
-      <ul class="tips">
-        <li>Always balance equations BEFORE doing any stoichiometry</li>
-        <li>Limiting reagent: compute moles of product from each reactant; smaller = limiting</li>
-        <li>Spectator ions appear on BOTH sides of full ionic equation unchanged</li>
-        <li>Solubility rules: most Na⁺, K⁺, NH₄⁺, NO₃⁻ salts are soluble</li>
-      </ul>
-    </div>
+    <div class="section-label">Exam Tips</div>
+    <ul class="tips">
+      <li>Always balance equations BEFORE doing any stoichiometry calculations</li>
+      <li>Limiting reagent: calculate moles of product from each reactant — the one giving less product is limiting</li>
+      <li>Net ionic equation: remove spectator ions (ions that appear unchanged on both sides)</li>
+      <li>Only split STRONG electrolytes into ions in net ionic equations (strong acids, strong bases, soluble salts)</li>
+      <li>Weak acids, weak bases, and insoluble compounds stay as molecules in net ionic equations</li>
+      <li>For gas stoichiometry at STP: 1 mole of gas = 22.4 L (use PV=nRT for non-STP conditions)</li>
+    </ul>
 
-    <div class="trick">
-      <strong>🧠 Memory Trick — Solubility rules shortcut:</strong>
-      "Never Never = Always Soluble": NO₃⁻ (nitrate) and Na⁺ salts = ALWAYS soluble. Start with these when writing net ionic equations.
+    <div class="trick"><div class="trick-label">🧠 Memory Trick</div><p><strong>Solubility shortcut:</strong> "NaNO₃ — Never No!" — Sodium nitrate and all nitrates are ALWAYS soluble. When in doubt, start with Na⁺ and NO₃⁻ as guaranteed spectator ions.</p></div>
+
+    <div class="watchout"><div class="wi">⚠️</div><div class="wt"><strong>Watch Out</strong>Never split weak acids (like CH₃COOH, HF, HCN) or insoluble salts (like AgCl, BaSO₄) in net ionic equations. Only STRONG electrolytes dissociate completely and get split.</div></div>
+
+    <div class="quiz-section">
+      <div class="qs-label">Quick Check — Click to reveal answers</div>
+      <div class="quiz-q" onclick="toggleQ(this)">If 5.0 g of H₂ reacts with 32.0 g of O₂ to form water, which is the limiting reagent? <span class="arrow">›</span></div>
+      <div class="quiz-a">H₂: 5.0 g ÷ 2 g/mol = 2.5 mol. O₂: 32.0 g ÷ 32 g/mol = 1.0 mol. Balanced equation: 2H₂ + O₂ → 2H₂O. Need 2:1 ratio. 2.5 mol H₂ would need 1.25 mol O₂, but we only have 1.0 mol O₂. Therefore O₂ is the limiting reagent.</div>
     </div>
-    <div class="watchout">Don't split WEAK acids/bases or insoluble salts in net ionic equations — they stay as molecules. Only STRONG electrolytes split into ions.</div>
   </div>
 </div>
 
-<!-- ===================== UNIT 5 ===================== -->
-<div class="unit">
+<!-- ═══════════════════ UNIT 5 ═══════════════════ -->
+<div class="unit" id="unit5">
   <div class="unit-header">
-    <span class="unit-number">UNIT 5</span>
-    <span class="unit-title">Kinetics</span>
+    <span class="unit-num">UNIT 5</span>
+    <div>
+      <div class="unit-title">Kinetics</div>
+      <div class="unit-subtitle">Reaction rates, rate laws, integrated rate laws, mechanisms, Arrhenius</div>
+    </div>
   </div>
   <div class="unit-body">
 
-    <div class="section">
-      <h3>🔑 Key Concepts</h3>
-      <div class="concepts">
-        <div class="concept"><strong>Rate Law</strong>rate = k[A]ᵐ[B]ⁿ — exponents from experiment, NOT coefficients</div>
-        <div class="concept"><strong>Reaction Order</strong>Sum of exponents in rate law; 0th, 1st, 2nd order possible</div>
-        <div class="concept"><strong>Rate Constant (k)</strong>Changes with temperature; higher T → larger k → faster reaction</div>
-        <div class="concept"><strong>Activation Energy (Ea)</strong>Minimum energy needed; catalysts lower Ea</div>
-        <div class="concept"><strong>Collision Theory</strong>Correct orientation + sufficient energy = effective collision</div>
-        <div class="concept"><strong>Integrated Rate Laws</strong>Relate concentration to time; used to find order from data</div>
-      </div>
+    <div class="section-label">Key Concepts</div>
+    <div class="concept-grid">
+      <div class="concept-card"><div class="c-title">Rate Law</div><div class="c-body">rate = k[A]ᵐ[B]ⁿ. Exponents come from EXPERIMENTS only — never from stoichiometric coefficients.</div></div>
+      <div class="concept-card"><div class="c-title">Overall Reaction Order</div><div class="c-body">Sum of all exponents in the rate law (m + n). Can be 0, 1, 2, or even fractional.</div></div>
+      <div class="concept-card"><div class="c-title">Rate Constant (k)</div><div class="c-body">Temperature-dependent. Higher T → larger k → faster reaction. Units depend on overall order.</div></div>
+      <div class="concept-card"><div class="c-title">Activation Energy (Ea)</div><div class="c-body">Minimum energy needed for a reaction. Catalysts lower Ea without changing ΔH or thermodynamics.</div></div>
+      <div class="concept-card"><div class="c-title">Rate-Determining Step</div><div class="c-body">The slowest elementary step in a mechanism. It controls the overall rate — like a bottleneck.</div></div>
+      <div class="concept-card"><div class="c-title">Collision Theory</div><div class="c-body">Reaction occurs when molecules collide with correct orientation AND energy ≥ Ea.</div></div>
     </div>
 
-    <div class="section">
-      <h3>📐 Must-Know Formulas</h3>
-      <div class="formulas">
-        <div class="formula">0th order: [A] = [A]₀ – kt</div>
-        <div class="formula">1st order: ln[A] = ln[A]₀ – kt</div>
-        <div class="formula">2nd order: 1/[A] = 1/[A]₀ + kt</div>
-        <div class="formula">Half-life (1st): t½ = 0.693/k</div>
-        <div class="formula">Arrhenius: k = Ae^(–Ea/RT)</div>
-      </div>
+    <div class="section-label">Integrated Rate Laws — Which Graph is Linear?</div>
+    <table class="cmp-table">
+      <tr><th>Order</th><th>Rate Law</th><th>Integrated Form</th><th>Linear Plot</th><th>Half-Life</th></tr>
+      <tr><td>0th</td><td>rate = k</td><td>[A] = [A]₀ − kt</td><td>[A] vs t</td><td>t½ = [A]₀ / 2k</td></tr>
+      <tr><td>1st</td><td>rate = k[A]</td><td>ln[A] = ln[A]₀ − kt</td><td>ln[A] vs t</td><td>t½ = 0.693/k (constant!)</td></tr>
+      <tr><td>2nd</td><td>rate = k[A]²</td><td>1/[A] = 1/[A]₀ + kt</td><td>1/[A] vs t</td><td>t½ = 1/(k[A]₀)</td></tr>
+    </table>
+
+    <div class="section-label">Must-Know Formulas</div>
+    <div class="formula-row">
+      <div class="formula">rate = k[A]ᵐ[B]ⁿ</div>
+      <div class="formula">t½ (1st order) = 0.693/k</div>
+      <div class="formula">ln(k₂/k₁) = (Ea/R)(1/T₁ − 1/T₂)</div>
+      <div class="formula">k = Ae^(−Ea/RT)</div>
     </div>
 
-    <div class="section">
-      <h3>💡 Exam Tips</h3>
-      <ul class="tips">
-        <li>To find order: if [A] doubles and rate doubles → 1st order in A; rate quadruples → 2nd order</li>
-        <li>Graphical method: linear graph of ln[A] vs t = 1st order; 1/[A] vs t = 2nd order</li>
-        <li>A catalyst speeds up reaction but is NOT consumed and does NOT shift equilibrium</li>
-        <li>The slow step (rate-determining step) determines the rate law for a mechanism</li>
-      </ul>
-    </div>
+    <div class="section-label">Exam Tips</div>
+    <ul class="tips">
+      <li>To determine order from data: double [A], see what happens to rate. Rate doubles → 1st order; quadruples → 2nd; unchanged → 0th</li>
+      <li>Only 1st order reactions have a CONSTANT half-life independent of concentration</li>
+      <li>A catalyst is NOT consumed in the reaction and does NOT appear in the overall equation</li>
+      <li>Intermediates are produced then consumed during a mechanism — they appear in elementary steps but not the overall equation</li>
+      <li>Temperature increase speeds up reaction by increasing fraction of molecules with E ≥ Ea AND increasing collision frequency</li>
+      <li>Enzymes are biological catalysts — they lower Ea for biochemical reactions</li>
+    </ul>
 
-    <div class="trick">
-      <strong>🧠 Memory Trick — Integrated rate law graphs:</strong>
-      "Zero = straight line, First = natural log line, Second = reciprocal line" — just remember which graph is linear for which order!
+    <div class="trick"><div class="trick-label">🧠 Memory Trick</div><p><strong>Integrated rate law graphs:</strong> "Zero is straight, First is ln, Second is 1-over." Remember which graph is LINEAR for each order — that's how you identify order from experimental data.</p></div>
+
+    <div class="watchout"><div class="wi">⚠️</div><div class="wt"><strong>Watch Out</strong>Rate law exponents are NEVER taken from the balanced equation (unless it's a single-step elementary reaction). Always determine them from experimental data tables on the exam.</div></div>
+
+    <div class="quiz-section">
+      <div class="qs-label">Quick Check — Click to reveal answers</div>
+      <div class="quiz-q" onclick="toggleQ(this)">In an experiment, doubling [A] quadruples the rate. What is the order with respect to A? <span class="arrow">›</span></div>
+      <div class="quiz-a">Second order (2nd). If rate ∝ [A]ⁿ, then 2ⁿ = 4, so n = 2. Doubling concentration quadruples the rate when the order is 2.</div>
+      <div class="quiz-q" onclick="toggleQ(this)">A 1st order reaction has k = 0.0231 min⁻¹. What is the half-life? <span class="arrow">›</span></div>
+      <div class="quiz-a">t½ = 0.693 / k = 0.693 / 0.0231 = 30.0 minutes. For first-order reactions, half-life is constant regardless of initial concentration.</div>
     </div>
-    <div class="watchout">Rate law exponents come ONLY from experimental data — never from the balanced equation (unless it's an elementary step).</div>
   </div>
 </div>
 
-<!-- ===================== UNIT 6 ===================== -->
-<div class="unit">
+<!-- ═══════════════════ UNIT 6 ═══════════════════ -->
+<div class="unit" id="unit6">
   <div class="unit-header">
-    <span class="unit-number">UNIT 6</span>
-    <span class="unit-title">Thermodynamics</span>
+    <span class="unit-num">UNIT 6</span>
+    <div>
+      <div class="unit-title">Thermodynamics</div>
+      <div class="unit-subtitle">Enthalpy, entropy, Gibbs free energy, Hess's Law, calorimetry</div>
+    </div>
   </div>
   <div class="unit-body">
 
-    <div class="section">
-      <h3>🔑 Key Concepts</h3>
-      <div class="concepts">
-        <div class="concept"><strong>Enthalpy (ΔH)</strong>Heat flow at constant pressure; negative = exothermic (releases heat)</div>
-        <div class="concept"><strong>Hess's Law</strong>ΔH of reaction = sum of ΔH of steps; reactions can be added</div>
-        <div class="concept"><strong>Entropy (ΔS)</strong>Measure of disorder; positive = more disorder = more favorable</div>
-        <div class="concept"><strong>Gibbs Free Energy (ΔG)</strong>ΔG = ΔH – TΔS; negative ΔG = spontaneous reaction</div>
-        <div class="concept"><strong>Calorimetry</strong>q = mcΔT; heat gained by water = heat lost by reaction</div>
-        <div class="concept"><strong>Standard Enthalpies</strong>ΔH°rxn = Σ ΔHf° (products) – Σ ΔHf° (reactants)</div>
-      </div>
+    <div class="section-label">Key Concepts</div>
+    <div class="concept-grid">
+      <div class="concept-card"><div class="c-title">Enthalpy (ΔH)</div><div class="c-body">Heat flow at constant pressure. ΔH &lt; 0 = exothermic (releases heat). ΔH &gt; 0 = endothermic (absorbs heat).</div></div>
+      <div class="concept-card"><div class="c-title">Entropy (ΔS)</div><div class="c-body">Measure of disorder/randomness. ΔS &gt; 0 = more disorder = favored by entropy. Gases &gt; liquids &gt; solids.</div></div>
+      <div class="concept-card"><div class="c-title">Gibbs Free Energy (ΔG)</div><div class="c-body">ΔG = ΔH − TΔS. ΔG &lt; 0 = spontaneous. ΔG &gt; 0 = nonspontaneous. ΔG = 0 = equilibrium.</div></div>
+      <div class="concept-card"><div class="c-title">Hess's Law</div><div class="c-body">ΔH of overall reaction = sum of ΔH of individual steps. Reactions can be added, reversed (sign flips), or multiplied.</div></div>
+      <div class="concept-card"><div class="c-title">Calorimetry</div><div class="c-body">q = mcΔT. Heat gained by solution = heat lost by reaction. Use water's specific heat = 4.18 J/g°C.</div></div>
+      <div class="concept-card"><div class="c-title">Bond Enthalpy</div><div class="c-body">ΔHrxn ≈ Σ bonds broken (reactants) − Σ bonds formed (products). Breaking bonds requires energy; forming releases energy.</div></div>
     </div>
 
-    <div class="section">
-      <h3>📐 Must-Know Formulas</h3>
-      <div class="formulas">
-        <div class="formula">ΔG = ΔH – TΔS</div>
-        <div class="formula">ΔG° = –RT ln K</div>
-        <div class="formula">ΔH°rxn = Σ ΔHf°(products) – Σ ΔHf°(reactants)</div>
-        <div class="formula">q = mcΔT</div>
-        <div class="formula">q = nΔH</div>
-      </div>
+    <div class="section-label">Spontaneity Decision Chart (ΔG = ΔH − TΔS)</div>
+    <table class="cmp-table">
+      <tr><th>ΔH</th><th>ΔS</th><th>Spontaneous?</th><th>Temperature Dependence</th></tr>
+      <tr><td>Negative (−)</td><td>Positive (+)</td><td>Always spontaneous</td><td>Spontaneous at ALL temperatures</td></tr>
+      <tr><td>Positive (+)</td><td>Negative (−)</td><td>Never spontaneous</td><td>Nonspontaneous at ALL temperatures</td></tr>
+      <tr><td>Negative (−)</td><td>Negative (−)</td><td>Depends on T</td><td>Spontaneous at LOW temperatures only</td></tr>
+      <tr><td>Positive (+)</td><td>Positive (+)</td><td>Depends on T</td><td>Spontaneous at HIGH temperatures only</td></tr>
+    </table>
+
+    <div class="section-label">Must-Know Formulas</div>
+    <div class="formula-row">
+      <div class="formula">ΔG = ΔH − TΔS</div>
+      <div class="formula">ΔG° = −RT ln K</div>
+      <div class="formula">ΔH°rxn = Σ ΔHf°(products) − Σ ΔHf°(reactants)</div>
+      <div class="formula">q = mcΔT</div>
+      <div class="formula">ΔG = ΔG° + RT ln Q</div>
     </div>
 
-    <div class="section">
-      <h3>💡 Exam Tips</h3>
-      <ul class="tips">
-        <li>ΔGf° for any element in its standard state = 0 (same as ΔHf°)</li>
-        <li>Spontaneity depends on BOTH ΔH and ΔS and temperature</li>
-        <li>If ΔH negative and ΔS positive: always spontaneous (every temperature)</li>
-        <li>If ΔH positive and ΔS negative: never spontaneous (at any temperature)</li>
-      </ul>
-    </div>
+    <div class="section-label">Exam Tips</div>
+    <ul class="tips">
+      <li>ALWAYS use Kelvin for T in thermodynamics: K = °C + 273</li>
+      <li>ΔHf° and ΔGf° for any element in its STANDARD STATE = 0 (e.g., O₂(g), Fe(s), C(graphite))</li>
+      <li>Entropy increases when: gas is produced, more moles of gas form, solids dissolve, temperature increases</li>
+      <li>ΔG° = −RT ln K links thermodynamics to equilibrium: if K &gt; 1, ΔG° &lt; 0 (products favored)</li>
+      <li>When reversing a reaction in Hess's Law, flip the sign of ΔH</li>
+      <li>When multiplying a reaction by a factor, multiply ΔH by the same factor</li>
+    </ul>
 
-    <div class="trick">
-      <strong>🧠 Memory Trick — Spontaneity table (ΔG = ΔH – TΔS):</strong>
-      Think of four cases: (–,+)=always go, (+,–)=never go, (–,–)=only at low T, (+,+)=only at high T
+    <div class="trick"><div class="trick-label">🧠 Memory Trick</div><p><strong>Spontaneity cases:</strong> "−+ is always YES, +− is always NO, −− is cold-weather-only, ++ is hot-weather-only." Picture: a bonfire (−ΔH) with spreading smoke (+ΔS) = always burns!</p></div>
+
+    <div class="watchout"><div class="wi">⚠️</div><div class="wt"><strong>Watch Out</strong>Temperature must be in KELVIN for all thermodynamics. Using Celsius in ΔG = ΔH − TΔS is one of the most common exam errors. 25°C = 298 K. Memorize this conversion!</div></div>
+
+    <div class="quiz-section">
+      <div class="qs-label">Quick Check — Click to reveal answers</div>
+      <div class="quiz-q" onclick="toggleQ(this)">A reaction has ΔH = +50 kJ and ΔS = +200 J/K. Is it spontaneous at 25°C? At 500°C? <span class="arrow">›</span></div>
+      <div class="quiz-a">At 25°C (298 K): ΔG = 50000 − (298)(200) = 50000 − 59600 = −9600 J → Spontaneous (ΔG &lt; 0). At 500°C (773 K): ΔG = 50000 − (773)(200) = 50000 − 154600 = −104600 J → Even more spontaneous. This is a (+ΔH, +ΔS) case: spontaneous at high temperatures.</div>
     </div>
-    <div class="watchout">Temperature is in KELVIN for all thermodynamics calculations. Forgetting to convert Celsius → Kelvin is one of the most common exam mistakes.</div>
   </div>
 </div>
 
-<!-- ===================== UNIT 7 ===================== -->
-<div class="unit">
+<!-- ═══════════════════ UNIT 7 ═══════════════════ -->
+<div class="unit" id="unit7">
   <div class="unit-header">
-    <span class="unit-number">UNIT 7</span>
-    <span class="unit-title">Equilibrium</span>
+    <span class="unit-num">UNIT 7</span>
+    <div>
+      <div class="unit-title">Equilibrium</div>
+      <div class="unit-subtitle">Keq, Q vs K, Le Chatelier's principle, ICE tables, Ksp</div>
+    </div>
   </div>
   <div class="unit-body">
 
-    <div class="section">
-      <h3>🔑 Key Concepts</h3>
-      <div class="concepts">
-        <div class="concept"><strong>Equilibrium Constant (K)</strong>K = [products]^coeff / [reactants]^coeff; pure solids/liquids excluded</div>
-        <div class="concept"><strong>Kp vs Kc</strong>Kp uses partial pressures; Kp = Kc(RT)^Δn</div>
-        <div class="concept"><strong>Reaction Quotient (Q)</strong>Same formula as K but uses current concentrations; compare to K</div>
-        <div class="concept"><strong>Le Chatelier's Principle</strong>System shifts to relieve stress (concentration, pressure, temperature)</div>
-        <div class="concept"><strong>ICE Tables</strong>Initial, Change, Equilibrium — find eq concentrations from K</div>
-        <div class="concept"><strong>Ksp</strong>Solubility product; for slightly soluble salts; smaller Ksp = less soluble</div>
-      </div>
+    <div class="section-label">Key Concepts</div>
+    <div class="concept-grid">
+      <div class="concept-card"><div class="c-title">Equilibrium Constant (Kc)</div><div class="c-body">Products over reactants, each raised to their coefficient. Pure solids and liquids are EXCLUDED.</div></div>
+      <div class="concept-card"><div class="c-title">Kp vs Kc</div><div class="c-body">Kp uses partial pressures. Kp = Kc(RT)^Δn where Δn = moles gas products − moles gas reactants.</div></div>
+      <div class="concept-card"><div class="c-title">Reaction Quotient (Q)</div><div class="c-body">Same formula as K but uses CURRENT (non-equilibrium) concentrations. Compare Q to K to predict shift.</div></div>
+      <div class="concept-card"><div class="c-title">Le Chatelier's Principle</div><div class="c-body">System responds to a stress by shifting to relieve it. Concentration, pressure, and temperature changes all shift equilibrium.</div></div>
+      <div class="concept-card"><div class="c-title">ICE Tables</div><div class="c-body">Initial, Change, Equilibrium. Set up Kc expression, let x = change, solve for equilibrium concentrations.</div></div>
+      <div class="concept-card"><div class="c-title">Ksp (Solubility Product)</div><div class="c-body">For slightly soluble salts. Smaller Ksp = less soluble. Common ion effect reduces solubility.</div></div>
     </div>
 
-    <div class="section">
-      <h3>📐 Must-Know Formulas</h3>
-      <div class="formulas">
-        <div class="formula">Kc = [C]^c[D]^d / [A]^a[B]^b</div>
-        <div class="formula">Kp = Kc(RT)^Δn</div>
-        <div class="formula">ΔG° = –RT ln K</div>
-        <div class="formula">Q < K → shifts right (→ products)</div>
-        <div class="formula">Q > K → shifts left (← reactants)</div>
-      </div>
+    <div class="section-label">Le Chatelier's Quick Reference</div>
+    <table class="cmp-table">
+      <tr><th>Stress Applied</th><th>System's Response</th></tr>
+      <tr><td>Add more reactant</td><td>Shifts RIGHT (toward products)</td></tr>
+      <tr><td>Remove product</td><td>Shifts RIGHT (toward products)</td></tr>
+      <tr><td>Increase pressure (decrease volume)</td><td>Shifts toward side with FEWER moles of gas</td></tr>
+      <tr><td>Increase temperature</td><td>Shifts toward ENDOTHERMIC direction</td></tr>
+      <tr><td>Add a catalyst</td><td>NO SHIFT — just reaches equilibrium faster</td></tr>
+      <tr><td>Add inert gas (constant V)</td><td>NO SHIFT — partial pressures unchanged</td></tr>
+    </table>
+
+    <div class="section-label">Must-Know Formulas</div>
+    <div class="formula-row">
+      <div class="formula">Kc = [C]^c[D]^d / [A]^a[B]^b</div>
+      <div class="formula">Kp = Kc(RT)^Δn</div>
+      <div class="formula">ΔG° = −RT ln K</div>
+      <div class="formula">Q &lt; K → shifts right</div>
+      <div class="formula">Q &gt; K → shifts left</div>
     </div>
 
-    <div class="section">
-      <h3>💡 Exam Tips</h3>
-      <ul class="tips">
-        <li>Adding a catalyst does NOT shift equilibrium — it only speeds up reaching it</li>
-        <li>Increasing pressure shifts toward the side with fewer moles of gas</li>
-        <li>Increasing temperature shifts toward the endothermic direction</li>
-        <li>ICE tables: let x = change, set up Kc expression, solve (quadratic or approximation)</li>
-      </ul>
-    </div>
+    <div class="section-label">Exam Tips</div>
+    <ul class="tips">
+      <li>Large K (&gt;&gt;1): products heavily favored at equilibrium. Small K (&lt;&lt;1): reactants heavily favored</li>
+      <li>If K is very small (&lt;10⁻⁴), you can use the small-x approximation in ICE tables</li>
+      <li>For Ksp: AgCl → Ag⁺ + Cl⁻; Ksp = [Ag⁺][Cl⁻]. If s = molar solubility, Ksp = s² for 1:1 salts</li>
+      <li>Common ion effect: adding Ag⁺ to a solution of AgCl decreases AgCl solubility (Q &gt; Ksp → precipitate)</li>
+      <li>Reversing a reaction: K becomes 1/K. Multiplying coefficients by n: K becomes Kⁿ</li>
+      <li>Temperature is the ONLY stress that changes the VALUE of K. Everything else just shifts the equilibrium position</li>
+    </ul>
 
-    <div class="trick">
-      <strong>🧠 Memory Trick — Q vs K direction:</strong>
-      "If Q is Less than K, reaction goes Right (need more products). If Q is Greater, go Left." — Q&lt;K → Right, Q&gt;K → Left
+    <div class="trick"><div class="trick-label">🧠 Memory Trick</div><p><strong>Q vs K direction:</strong> "Q is Less → go Right (need more products). Q is Greater → go Left (need more reactants)." Think of Q chasing K — if Q &lt; K, the reaction needs to make more product to catch up.</p></div>
+
+    <div class="watchout"><div class="wi">⚠️</div><div class="wt"><strong>Watch Out</strong>Pure solids and pure liquids are NEVER included in K expressions. Water (as liquid) in aqueous reactions is excluded. H₂O(l) does NOT appear in Kc for aqueous reactions — a very common mistake!</div></div>
+
+    <div class="quiz-section">
+      <div class="qs-label">Quick Check — Click to reveal answers</div>
+      <div class="quiz-q" onclick="toggleQ(this)">For N₂(g) + 3H₂(g) ⇌ 2NH₃(g), which direction does the reaction shift if pressure is increased? <span class="arrow">›</span></div>
+      <div class="quiz-a">Shifts RIGHT (toward products). The left side has 4 moles of gas (1 + 3); the right has 2 moles. Increasing pressure favors the side with fewer gas moles, so the equilibrium shifts toward NH₃ production.</div>
     </div>
-    <div class="watchout">Solids and pure liquids are NEVER included in equilibrium expressions. Water (liquid) in aqueous reactions is excluded — a huge source of errors.</div>
   </div>
 </div>
 
-<!-- ===================== UNIT 8 ===================== -->
-<div class="unit">
+<!-- ═══════════════════ UNIT 8 ═══════════════════ -->
+<div class="unit" id="unit8">
   <div class="unit-header">
-    <span class="unit-number">UNIT 8</span>
-    <span class="unit-title">Acids &amp; Bases</span>
+    <span class="unit-num">UNIT 8</span>
+    <div>
+      <div class="unit-title">Acids &amp; Bases</div>
+      <div class="unit-subtitle">pH, Ka/Kb, strong vs weak, buffers, titrations, Henderson-Hasselbalch</div>
+    </div>
   </div>
   <div class="unit-body">
 
-    <div class="section">
-      <h3>🔑 Key Concepts</h3>
-      <div class="concepts">
-        <div class="concept"><strong>Arrhenius</strong>Acid produces H⁺; Base produces OH⁻ in water</div>
-        <div class="concept"><strong>Brønsted-Lowry</strong>Acid = H⁺ donor; Base = H⁺ acceptor (more general)</div>
-        <div class="concept"><strong>Lewis Acid/Base</strong>Acid = e⁻ pair acceptor; Base = e⁻ pair donor (most general)</div>
-        <div class="concept"><strong>Ka and Kb</strong>Larger Ka = stronger acid; Ka × Kb = Kw = 1.0 × 10⁻¹⁴</div>
-        <div class="concept"><strong>pH Scale</strong>pH = –log[H⁺]; pH + pOH = 14; neutral = 7 at 25°C</div>
-        <div class="concept"><strong>Buffers</strong>Weak acid + conjugate base; resist pH changes; Henderson-Hasselbalch</div>
-      </div>
+    <div class="section-label">Acid-Base Definitions</div>
+    <table class="cmp-table">
+      <tr><th>Theory</th><th>Acid</th><th>Base</th><th>Scope</th></tr>
+      <tr><td>Arrhenius</td><td>Produces H⁺ in water</td><td>Produces OH⁻ in water</td><td>Narrow (aqueous only)</td></tr>
+      <tr><td>Brønsted-Lowry</td><td>H⁺ donor (proton donor)</td><td>H⁺ acceptor (proton acceptor)</td><td>Broader</td></tr>
+      <tr><td>Lewis</td><td>Electron pair acceptor</td><td>Electron pair donor</td><td>Most general</td></tr>
+    </table>
+
+    <div class="section-label">Must Memorize — Strong Acids &amp; Bases</div>
+    <div class="concept-grid">
+      <div class="concept-card"><div class="c-title">The 6 Strong Acids</div><div class="c-body">HCl, HBr, HI, H₂SO₄, HNO₃, HClO₄. These dissociate 100% in water. All others are weak acids.</div></div>
+      <div class="concept-card"><div class="c-title">Strong Bases</div><div class="c-body">Group 1 hydroxides (NaOH, KOH, LiOH) and heavy Group 2 (Ca(OH)₂, Sr(OH)₂, Ba(OH)₂). Dissociate completely.</div></div>
     </div>
 
-    <div class="section">
-      <h3>📐 Must-Know Formulas</h3>
-      <div class="formulas">
-        <div class="formula">pH = –log[H⁺]</div>
-        <div class="formula">pOH = –log[OH⁻]</div>
-        <div class="formula">pH + pOH = 14</div>
-        <div class="formula">Ka × Kb = Kw = 1×10⁻¹⁴</div>
-        <div class="formula">Henderson-Hasselbalch: pH = pKa + log([A⁻]/[HA])</div>
-      </div>
+    <div class="section-label">Must-Know Formulas</div>
+    <div class="formula-row">
+      <div class="formula">pH = −log[H⁺]</div>
+      <div class="formula">pOH = −log[OH⁻]</div>
+      <div class="formula">pH + pOH = 14 (at 25°C)</div>
+      <div class="formula">Ka × Kb = Kw = 1×10⁻¹⁴</div>
+      <div class="formula">pH = pKa + log([A⁻]/[HA])</div>
+      <div class="formula">[H⁺] = 10^(−pH)</div>
     </div>
 
-    <div class="section">
-      <h3>💡 Exam Tips</h3>
-      <ul class="tips">
-        <li>Strong acids: HCl, HBr, HI, H₂SO₄, HNO₃, HClO₄ — memorize all 6!</li>
-        <li>Strong bases: Group 1 & 2 hydroxides (NaOH, KOH, Ca(OH)₂, etc.)</li>
-        <li>At half-equivalence point in titration: pH = pKa (buffer region midpoint)</li>
-        <li>At equivalence point with strong acid + weak base: pH &lt; 7 (conjugate is acidic)</li>
-      </ul>
-    </div>
+    <div class="section-label">Titration Curve Key Points</div>
+    <table class="cmp-table">
+      <tr><th>Point on Curve</th><th>Strong Acid + Strong Base</th><th>Weak Acid + Strong Base</th></tr>
+      <tr><td>Before equivalence</td><td>pH determined by excess acid</td><td>Buffer region — use Henderson-Hasselbalch</td></tr>
+      <tr><td>Half-equivalence point</td><td>N/A (no buffer)</td><td>pH = pKa (best buffer point)</td></tr>
+      <tr><td>Equivalence point</td><td>pH = 7 (neutral salt)</td><td>pH &gt; 7 (conjugate base hydrolyzes)</td></tr>
+      <tr><td>After equivalence</td><td>pH determined by excess base</td><td>pH determined by excess base</td></tr>
+    </table>
 
-    <div class="trick">
-      <strong>🧠 Memory Trick — Strong Acids:</strong>
-      "HCl, HBr, HI, H₂SO₄, HNO₃, HClO₄" → "Hydrogens Can Be Irritating — Some Have No Chill Presently"
+    <div class="section-label">Exam Tips</div>
+    <ul class="tips">
+      <li>For STRONG acid: pH = −log[acid concentration] directly. No Ka needed.</li>
+      <li>For WEAK acid: set up ICE table with Ka. [H⁺] = √(Ka × C) if small-x approximation applies</li>
+      <li>A buffer resists pH change when strong acid or base is added. Contains weak acid + its conjugate base</li>
+      <li>At the half-equivalence point: [HA] = [A⁻], so log(1) = 0 and pH = pKa (very testable!)</li>
+      <li>Conjugate acid of a weak base is acidic (pH &lt; 7 at equivalence point of weak base + strong acid titration)</li>
+      <li>Amphoteric species (like HCO₃⁻, H₂O) can act as both acid and base</li>
+    </ul>
+
+    <div class="trick"><div class="trick-label">🧠 Memory Trick</div><p><strong>Strong Acids:</strong> "HCl, HBr, HI — the three hydrohalic acids (except HF!), plus H₂SO₄, HNO₃, HClO₄." HF is WEAK even though it contains a halogen — F is so electronegative it holds H tightly.</p></div>
+
+    <div class="watchout"><div class="wi">⚠️</div><div class="wt"><strong>Watch Out</strong>At the equivalence point of a WEAK acid + strong base titration, the pH is NOT 7. It's basic because the conjugate base (A⁻) reacts with water: A⁻ + H₂O ⇌ HA + OH⁻. This is hydrolysis!</div></div>
+
+    <div class="quiz-section">
+      <div class="qs-label">Quick Check — Click to reveal answers</div>
+      <div class="quiz-q" onclick="toggleQ(this)">What is the pH of a 0.10 M HCl solution? <span class="arrow">›</span></div>
+      <div class="quiz-a">HCl is a strong acid, so [H⁺] = 0.10 M. pH = −log(0.10) = −log(10⁻¹) = 1.0</div>
+      <div class="quiz-q" onclick="toggleQ(this)">A buffer contains 0.20 M acetic acid (pKa = 4.74) and 0.10 M sodium acetate. What is the pH? <span class="arrow">›</span></div>
+      <div class="quiz-a">Use Henderson-Hasselbalch: pH = pKa + log([A⁻]/[HA]) = 4.74 + log(0.10/0.20) = 4.74 + log(0.5) = 4.74 − 0.30 = 4.44</div>
     </div>
-    <div class="watchout">At the equivalence point of a weak acid / strong base titration, the solution is BASIC (not neutral). The conjugate base of the weak acid hydrolyzes water. Don't assume pH = 7 at equivalence!</div>
   </div>
 </div>
 
-<!-- ===================== UNIT 9 ===================== -->
-<div class="unit">
+<!-- ═══════════════════ UNIT 9 ═══════════════════ -->
+<div class="unit" id="unit9">
   <div class="unit-header">
-    <span class="unit-number">UNIT 9</span>
-    <span class="unit-title">Electrochemistry</span>
+    <span class="unit-num">UNIT 9</span>
+    <div>
+      <div class="unit-title">Electrochemistry</div>
+      <div class="unit-subtitle">Redox reactions, galvanic cells, electrolysis, Faraday's Law, Nernst equation</div>
+    </div>
   </div>
   <div class="unit-body">
 
-    <div class="section">
-      <h3>🔑 Key Concepts</h3>
-      <div class="concepts">
-        <div class="concept"><strong>Oxidation State Rules</strong>O = –2; H = +1; sum = overall charge of molecule/ion</div>
-        <div class="concept"><strong>Redox Reactions</strong>OIL RIG: Oxidation Is Loss, Reduction Is Gain (of electrons)</div>
-        <div class="concept"><strong>Galvanic (Voltaic) Cell</strong>Spontaneous redox; converts chemical → electrical energy</div>
-        <div class="concept"><strong>Electrolytic Cell</strong>Nonspontaneous; uses electrical energy to drive reaction</div>
-        <div class="concept"><strong>Cell Potential (E°cell)</strong>E°cell = E°cathode – E°anode; positive = spontaneous</div>
-        <div class="concept"><strong>Faraday's Law</strong>Moles of substance deposited = q / (n × F); F = 96,485 C/mol e⁻</div>
-      </div>
+    <div class="section-label">Key Concepts</div>
+    <div class="concept-grid">
+      <div class="concept-card"><div class="c-title">Oxidation &amp; Reduction</div><div class="c-body">OIL RIG: Oxidation Is Loss (of electrons), Reduction Is Gain (of electrons). They always occur together.</div></div>
+      <div class="concept-card"><div class="c-title">Galvanic (Voltaic) Cell</div><div class="c-body">Spontaneous redox reaction generates electricity. Converts chemical energy → electrical energy.</div></div>
+      <div class="concept-card"><div class="c-title">Electrolytic Cell</div><div class="c-body">External power source drives a nonspontaneous reaction. Electrical energy → chemical energy. Used for electroplating.</div></div>
+      <div class="concept-card"><div class="c-title">Cell Potential (E°cell)</div><div class="c-body">E°cell = E°cathode − E°anode. Positive E°cell = spontaneous reaction. Look up values from standard reduction potential table.</div></div>
+      <div class="concept-card"><div class="c-title">Nernst Equation</div><div class="c-body">Adjusts E°cell for non-standard conditions (non-1M concentrations). At equilibrium, E = 0 and Q = K.</div></div>
+      <div class="concept-card"><div class="c-title">Faraday's Law</div><div class="c-body">Relates charge passed to moles of substance deposited/dissolved. F = 96,485 C/mol e⁻.</div></div>
     </div>
 
-    <div class="section">
-      <h3>📐 Must-Know Formulas</h3>
-      <div class="formulas">
-        <div class="formula">E°cell = E°cathode – E°anode</div>
-        <div class="formula">ΔG° = –nFE°cell</div>
-        <div class="formula">Nernst: E = E° – (RT/nF)lnQ</div>
-        <div class="formula">At 25°C: E = E° – (0.0592/n)logQ</div>
-        <div class="formula">moles e⁻ = charge(C) / 96485</div>
-      </div>
+    <div class="section-label">Galvanic vs Electrolytic Cell Comparison</div>
+    <table class="cmp-table">
+      <tr><th>Feature</th><th>Galvanic Cell</th><th>Electrolytic Cell</th></tr>
+      <tr><td>Spontaneity</td><td>Spontaneous (ΔG &lt; 0)</td><td>Nonspontaneous (ΔG &gt; 0)</td></tr>
+      <tr><td>Energy conversion</td><td>Chemical → Electrical</td><td>Electrical → Chemical</td></tr>
+      <tr><td>Anode charge</td><td>Negative (−)</td><td>Positive (+)</td></tr>
+      <tr><td>Cathode charge</td><td>Positive (+)</td><td>Negative (−)</td></tr>
+      <tr><td>At anode</td><td>Oxidation</td><td>Oxidation</td></tr>
+      <tr><td>At cathode</td><td>Reduction</td><td>Reduction</td></tr>
+      <tr><td>Example</td><td>Battery, fuel cell</td><td>Electroplating, electrolysis of water</td></tr>
+    </table>
+
+    <div class="section-label">Must-Know Formulas</div>
+    <div class="formula-row">
+      <div class="formula">E°cell = E°cathode − E°anode</div>
+      <div class="formula">ΔG° = −nFE°cell</div>
+      <div class="formula">E = E° − (0.0592/n) log Q  (at 25°C)</div>
+      <div class="formula">ΔG° = −RT ln K</div>
+      <div class="formula">mol e⁻ = charge (C) ÷ 96485</div>
     </div>
 
-    <div class="section">
-      <h3>💡 Exam Tips</h3>
-      <ul class="tips">
-        <li>In a galvanic cell: Anode = oxidation (negative electrode); Cathode = reduction (positive)</li>
-        <li>Salt bridge maintains electrical neutrality — allows ion flow between half cells</li>
-        <li>Higher (more positive) reduction potential = better oxidizing agent</li>
-        <li>Electrolysis: at anode, oxidation occurs; at cathode, reduction occurs (same as galvanic)</li>
-      </ul>
-    </div>
+    <div class="section-label">Exam Tips</div>
+    <ul class="tips">
+      <li>Anode = Oxidation = where electrons leave the cell. Cathode = Reduction = where electrons arrive</li>
+      <li>Salt bridge maintains electrical neutrality — anions flow toward anode, cations flow toward cathode</li>
+      <li>Higher (more positive) standard reduction potential = better oxidizing agent (easier to reduce)</li>
+      <li>At equilibrium, E = 0 (no more voltage). Plug Q = K into Nernst to show this</li>
+      <li>Faraday's Law: charge = current (A) × time (s). Then moles of e⁻ = charge ÷ 96485</li>
+      <li>In electrolysis of water: cathode (−): 2H₂O + 2e⁻ → H₂ + 2OH⁻; anode (+): 2H₂O → O₂ + 4H⁺ + 4e⁻</li>
+    </ul>
 
-    <div class="trick">
-      <strong>🧠 Memory Trick — Anode vs Cathode:</strong>
-      "An Ox, Red Cat" = ANode = OXidation, REDuction = CAThode. Works for BOTH galvanic and electrolytic cells!
+    <div class="trick"><div class="trick-label">🧠 Memory Trick</div><p><strong>Anode vs Cathode:</strong> "An Ox, Red Cat" → ANode = OXidation, REDuction = CAThode. Works for BOTH galvanic AND electrolytic cells. The electrode assignments never change — only the charge signs flip between the two cell types.</p></div>
+
+    <div class="watchout"><div class="wi">⚠️</div><div class="wt"><strong>Watch Out</strong>In a galvanic cell, the anode is NEGATIVE (electrons flow away from it). In an electrolytic cell, the anode is connected to the POSITIVE terminal of the battery. The oxidation still happens at the anode — only the charge sign changes!</div></div>
+
+    <div class="quiz-section">
+      <div class="qs-label">Quick Check — Click to reveal answers</div>
+      <div class="quiz-q" onclick="toggleQ(this)">Given E°(Zn²⁺/Zn) = −0.76 V and E°(Cu²⁺/Cu) = +0.34 V, what is E°cell for the zinc-copper galvanic cell? <span class="arrow">›</span></div>
+      <div class="quiz-a">Zinc is oxidized (anode) and copper is reduced (cathode). E°cell = E°cathode − E°anode = (+0.34) − (−0.76) = +1.10 V. Positive value confirms spontaneous reaction.</div>
+      <div class="quiz-q" onclick="toggleQ(this)">How many grams of copper are deposited when 2.00 A flows for 30 minutes in a CuSO₄ solution? <span class="arrow">›</span></div>
+      <div class="quiz-a">Charge = 2.00 A × (30 × 60 s) = 3600 C. Moles of e⁻ = 3600 ÷ 96485 = 0.0373 mol. Cu²⁺ + 2e⁻ → Cu, so moles Cu = 0.0373 ÷ 2 = 0.01866 mol. Mass = 0.01866 × 63.55 = 1.19 g of Cu.</div>
     </div>
-    <div class="watchout">Electrode signs FLIP between galvanic (anode = negative) and electrolytic cells (anode = positive, connected to + terminal of battery). The oxidation/reduction assignment stays the same, but the charge sign changes.</div>
   </div>
 </div>
+
+</div><!-- end .container -->
 
 <!-- FOOTER -->
 <div class="footer">
-  <strong>AP Chemistry Exam Quick Reminders</strong><br><br>
-  Show ALL work for full credit · Include units · Use significant figures · Temperature in Kelvin for thermo/kinetics<br>
-  Free Response: State your reasoning clearly — partial credit is given for correct logic even with arithmetic errors<br><br>
-  Good luck — you've got this! 🎓
+  <div class="big">You've got this! 🎓</div>
+  AP Chemistry Exam Reminders<br>
+  <strong>Show ALL work</strong> for full credit &nbsp;·&nbsp; <strong>Include units</strong> on every answer &nbsp;·&nbsp; <strong>Temperature in Kelvin</strong> for thermo &amp; kinetics<br>
+  <strong>Significant figures</strong> matter &nbsp;·&nbsp; Free Response: state your reasoning — <strong>partial credit is given</strong> for correct logic<br><br>
+  Good luck from Mr. Rai and the whole AP Chemistry team! 🔬⚗️
 </div>
 
-</div><!-- end .page -->
+<!-- BACK TO TOP -->
+<a class="back-top" href="#" title="Back to top">↑</a>
+
+<script>
+  function toggleQ(el) {
+    el.classList.toggle('open');
+    var ans = el.nextElementSibling;
+    ans.classList.toggle('show');
+  }
+
+  window.addEventListener('scroll', function() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    var pct = (scrollTop / docHeight) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+
+    var units = ['unit1','unit2','unit3','unit4','unit5','unit6','unit7','unit8','unit9'];
+    var navBtns = document.querySelectorAll('.nav-btn');
+    var current = '';
+    units.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 80) current = id;
+    });
+    navBtns.forEach(function(btn) {
+      btn.classList.remove('active');
+      if (btn.getAttribute('href') === '#' + current) btn.classList.add('active');
+    });
+  });
+</script>
 </body>
 </html>
